@@ -10,6 +10,8 @@ const sha256 = (data) => createHash('sha256').update(data).digest('hex');
 const allowedExtensions = new Set(['.js', '.html', '.css', '.md', '.yml']);
 
 async function main() {
+  const build = spawnSync(process.execPath, ['scripts/build-failure-page.js'], { cwd: root, stdio: 'inherit' });
+  if (build.status !== 0) throw new Error('Standalone failure form build failed.');
   const review = spawnSync(process.execPath, ['scripts/review.js'], { cwd: root, stdio: 'inherit' });
   if (review.status !== 0) throw new Error('Review failed; no archive created.');
   const entries = [];

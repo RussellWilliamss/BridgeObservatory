@@ -100,6 +100,10 @@ test('dashboard serves persisted runs, metrics, assets and live events', async (
   assert.match(await (await fetch(`${base}/metrics`)).text(), /integration_route_checks/);
   assert.match(await (await fetch(`${base}/`)).text(), /Bridge Observatory/);
   assert.match(await (await fetch(`${base}/review`)).text(), /Technical review/);
+  const fallback = await fetch(base + '/startup-failure');
+  assert.equal(fallback.status, 200);
+  assert.match(fallback.headers.get('content-security-policy'), /script-src 'sha256-/);
+  assert.match(await fallback.text(), /This standalone page works/);
   for (const asset of ['/review.js', '/review-model.js', '/review.css']) {
     const response = await fetch(base + asset);
     assert.equal(response.status, 200);

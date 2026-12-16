@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 
 const assets = new Map([
   ['/review', ['review.html', 'text/html; charset=utf-8']],
+  ['/startup-failure', ['startup-failure.html', 'text/html; charset=utf-8']],
   ['/review.js', ['review.js', 'text/javascript; charset=utf-8']],
   ['/review-model.js', ['review-model.js', 'text/javascript; charset=utf-8']],
   ['/review.css', ['review.css', 'text/css; charset=utf-8']],
@@ -31,8 +32,14 @@ export function createDashboard({ engine, store }) {
     try {
       if (assets.has(url.pathname)) {
         const [file, type] = assets.get(url.pathname);
+        const content = await readFile(new URL(`../../web/${file}`, import.meta.url));
+        if (file === 'startup-failure.html') {
+          const policy = content.toString('utf8').match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);
+          if (!policy) throw new Error('Standalone page policy is missing.');
+          response.setHeader('Content-Security-Policy', policy[1] + "; frame-ancestors 'none'");
+        }
         response.writeHead(200, { 'content-type': type });
-        response.end(await readFile(new URL(`../../web/${file}`, import.meta.url)));
+        response.end(content);
       } else if (url.pathname === '/api/events') {
         response.writeHead(200, { 'content-type': 'text/event-stream', connection: 'keep-alive' });
         for (const event of engine.events) response.write(`id: ${event.sequence}\ndata: ${JSON.stringify(event)}\n\n`);

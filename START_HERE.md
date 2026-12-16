@@ -63,3 +63,7 @@ The SWFT and Bridgers adapters are candidate contracts, not interchangeable APIs
 ## Interactive feedback
 
 Open http://127.0.0.1:4173/review after starting the platform. Confirm or correct the six contract topics and download JSON or Markdown feedback to return through the integration group. See [the review panel guide](docs/REVIEW_PANEL.md). Answers are not uploaded automatically.
+
+## Execution review requirements (version 2)
+
+After starting the platform, open /review and select a completed Run ID. Review steps, observed behavior (at least 20 characters), a matching execution mode and one answered topic are required. If setup is blocked, open web/startup-failure.html directly in a browser and download a separate installation/startup failure report. No server or dependencies are needed for that fallback. See docs/REVIEW_PANEL.md.

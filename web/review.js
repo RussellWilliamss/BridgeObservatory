@@ -28,7 +28,9 @@ function download(format) {
   try {
     const answers = Object.fromEntries([...fields].map(([id, field]) => [id, { status: field.select.value, comment: field.comment.value }]));
     const run = runs.find((entry) => entry.id === byId('evidence').value) ?? null;
-    const feedback = buildFeedback({ reviewer: byId('reviewer').value, team: byId('team').value, reviewBasis: byId('review-basis').value, answers }, run);
+    if (!byId('review-form').reportValidity()) return;
+    if (!run) throw new Error('Select a completed run from local history.');
+    const feedback = buildFeedback({ reviewer: byId('reviewer').value, team: byId('team').value, reviewBasis: byId('review-basis').value, steps: byId('steps').value, observed: byId('observed').value, expected: byId('expected').value, answers }, run);
     assertExportable(feedback);
     const content = format === 'json' ? JSON.stringify(feedback, null, 2) + '\n' : feedbackMarkdown(feedback);
     const blob = new Blob([content], { type: format === 'json' ? 'application/json' : 'text/markdown;charset=utf-8' });
@@ -44,7 +46,13 @@ window.addEventListener('beforeunload', (event) => { if (dirty) { event.preventD
 progress();
 try {
   const response = await fetch('/api/runs'); if (!response.ok) throw new Error('History unavailable.');
-  runs = (await response.json()).runs;
-  for (const run of runs) { const option = node('option', run.startedAt + ' / ' + run.mode + ' / ' + run.id.slice(0, 8)); option.value = run.id; byId('evidence').append(option); }
-  byId('evidence-status').textContent = 'Select the specific run you reviewed. Demo evidence is synthetic.';
-} catch { byId('evidence-status').textContent = 'Run history is unavailable. You can still export feedback without a run reference.'; }
+  runs = (await response.json()).runs.filter((run) => run.finishedAt && ['demo', 'live'].includes(run.mode));
+  for (const run of runs) { const option = node('option', run.startedAt + ' / ' + run.mode + ' / ' + run.id); option.value = run.id; byId('evidence').append(option); }
+  byId('json').disabled = byId('markdown').disabled = runs.length === 0;
+  byId('evidence-status').textContent = runs.length ? 'Select the completed run you actually inspected. The full Run ID is included in the export.' : 'No completed runs found. Start npm run platform and wait for a diagnostic cycle, or use the failure report.';
+} catch { byId('evidence-status').textContent = 'Run history is unavailable. Execution feedback requires a completed run. Use the separate installation / startup failure report if blocked.'; }
+
+byId('evidence').addEventListener('change', () => {
+  const run = runs.find((entry) => entry.id === byId('evidence').value);
+  byId('review-basis').value = run ? (run.mode === 'demo' ? 'synthetic-demo' : 'live-api') : '';
+});

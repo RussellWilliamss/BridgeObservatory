@@ -17,7 +17,8 @@
     "platform:drift": "node platform.js --once --scenario schema-drift",
     "review": "node scripts/review.js",
     "package:review": "node scripts/package-review.js",
-    "feedback:validate": "node scripts/validate-feedback.js"
+    "feedback:validate": "node scripts/validate-feedback.js",
+    "feedback:build": "node scripts/build-failure-page.js"
   },
   "dependencies": {
     "@exodus/fetch": "1.7.5",

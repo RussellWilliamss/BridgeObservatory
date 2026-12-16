@@ -8,7 +8,7 @@ Applied: resCode 100 only; omitted chain filter; data.tokens catalog; isCrossEna
 
 Not added: transaction submission or order inquiry. The lifecycle comment is retained as future scope. Full live compatibility remains unverified.
 
-Future feedback: open /review, select Source code only / Synthetic demo executed / Live API exercised, review at least one item and download JSON. Partially completed forms remain supported; entirely empty forms cannot be exported.
+Execution feedback now uses /review: select a completed Run ID, describe review steps and observations, answer at least one topic and download version 2 JSON. Source-only review remains historical feedback; setup failures use web/startup-failure.html. Partially completed forms remain supported; entirely empty forms cannot be exported.
 
 The existing six-question panel is for contract review. Architecture and product suggestions can still be recorded in comments or docs/FEEDBACK.md.
 

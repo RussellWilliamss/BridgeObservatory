@@ -1,17 +1,17 @@
 {
-  "evidenceId": "1edcb50c-e9b3-467e-bd37-add5a2ee0665",
-  "generatedAt": "2026-12-16T12:49:26.468Z",
+  "evidenceId": "fcd221d9-6a6f-4329-a583-cc38bea5edcd",
+  "generatedAt": "2026-12-16T13:13:22.839Z",
   "purpose": "SWFT technical feedback",
   "mode": "synthetic-only",
   "nodeVersion": "v24.16.0",
   "platform": "win32",
-  "dependencyLockSha256": "b5819c81a576a3014c4a3ed2ad3330f71d0f964d877d4b5c6c8539fda10c9d22",
+  "dependencyLockSha256": "2b5f3b3d1f972980cebe2104c81a7d322b20bb407b8c764c6116e79d2667f02e",
   "testsPassed": true,
   "expectationsMet": true,
   "scenarios": [
     {
       "scenario": "healthy",
-      "runId": "77f044f3-8699-414a-8ea8-3c68c4d915d0",
+      "runId": "3a240989-6fe4-42b5-88c5-6729e045f76d",
       "passed": true,
       "providers": [
         {
@@ -35,7 +35,7 @@
             "failed": 0,
             "skipped": 0,
             "p50Ms": 0,
-            "p95Ms": 0
+            "p95Ms": 2
           },
           "mappingStatus": "passed",
           "alerts": []
@@ -44,7 +44,7 @@
     },
     {
       "scenario": "schema-drift",
-      "runId": "ab98d76d-eb73-44d2-b405-a4cf67ed2d8f",
+      "runId": "21078b48-8d49-4502-ba69-e6b47c71548c",
       "passed": false,
       "providers": [
         {

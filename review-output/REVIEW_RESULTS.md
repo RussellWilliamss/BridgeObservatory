@@ -1,7 +1,7 @@
 # SWFT review evidence
 
-Evidence ID: 1edcb50c-e9b3-467e-bd37-add5a2ee0665
-Generated: 2026-12-16T12:49:26.468Z
+Evidence ID: fcd221d9-6a6f-4329-a583-cc38bea5edcd
+Generated: 2026-12-16T13:13:22.839Z
 Node: v24.16.0 (win32)
 Mode: synthetic-only; no provider requests.
 
@@ -16,4 +16,4 @@ The review workflow passed because both normal and intentionally failing behavio
 
 This result does not verify live SWFT or Bridgers compatibility. Review docs/API_CONTRACT_REVIEW.md and return docs/FEEDBACK.md.
 
-Dependency lock SHA-256: b5819c81a576a3014c4a3ed2ad3330f71d0f964d877d4b5c6c8539fda10c9d22
+Dependency lock SHA-256: 2b5f3b3d1f972980cebe2104c81a7d322b20bb407b8c764c6116e79d2667f02e

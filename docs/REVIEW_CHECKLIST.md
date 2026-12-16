@@ -26,3 +26,10 @@ All included evidence is synthetic. Live checks are optional and should use the
 host, source attribution and call limits agreed with the SWFT team. The project
 does not submit orders or wallet transactions. Passing the demo is not evidence
 of production compatibility.
+
+## Execution feedback submission
+
+- [ ] Select the completed Run ID from local history.
+- [ ] Record the steps performed and observed behavior (at least 20 characters).
+- [ ] Answer at least one topic and download version 2 execution-review JSON.
+- [ ] If setup fails, open web/startup-failure.html without a server and download installation-failure JSON with the command and error output.

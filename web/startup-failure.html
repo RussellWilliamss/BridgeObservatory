@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w5ISWwmuITDpphMP6Qahjwdjo/eHWoEXpbOJnRR3sDk='; style-src 'sha256-VqjLvXnCZ6nkV6rHyeadgg3DZtnoePcICd4Icpw91ps='; base-uri 'none'; form-action 'none'"><title>SWFT installation / startup failure</title><style>body{font-family:Segoe UI,sans-serif;background:#101420;color:#e5e9f4;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.6}label{display:grid;gap:6px;margin:18px 0}input,select,textarea,button{font:inherit;padding:10px;border:1px solid #53607c;border-radius:6px;background:#1a2131;color:#e5e9f4}textarea{min-height:110px;resize:vertical}button{cursor:pointer}a{color:#c5bfff}small{color:#aab5cd}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #a59aff}</style></head><body><h1>Installation / startup failure</h1><p>This standalone page works without Node.js, npm, an app server or an internet connection. Open web/startup-failure.html from the extracted project.</p><p><small>No Run ID is required for a failed setup. Required: stage, operating system, Node.js version (or unavailable), command and error output. Remove credentials or personal data from logs before sharing.</small></p><form id="failure-form"><label>Reviewer (optional)<input id="reviewer" maxlength="120"></label><label>Team (optional)<input id="team" maxlength="120"></label><label>Failing stage (required)<select id="stage" required><option value="">Select a stage</option><option value="installation">Dependency installation</option><option value="startup">Application startup</option><option value="review-command">Review command</option></select></label><label>Operating system (required)<input id="os" maxlength="200" required placeholder="For example: Windows 11 / macOS 15 / Ubuntu 24"></label><label>Node.js version (required)<input id="nodeVersion" maxlength="100" required placeholder="Run node --version, or enter unavailable"></label><label>npm version (optional)<input id="npmVersion" maxlength="100" placeholder="Run npm --version"></label><label>Failing command (required)<textarea id="command" maxlength="2000" required></textarea></label><label>Error output (required)<textarea id="errorOutput" maxlength="12000" required></textarea></label><label>Additional notes (optional)<textarea id="notes" maxlength="3000"></textarea></label><button type="button" id="json">Download JSON</button> <button type="button" id="markdown">Download Markdown</button><p id="status" role="status"></p></form><p><small>Nothing is uploaded. Download and share your report manually. Unsaved fields are lost when this page closes.</small></p><script>const failureText = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) : '';
+function buildFailureFeedback(input) {
+  return { schemaVersion: 2, kind: 'installation-failure', project: 'Bridge Observatory', generatedAt: new Date().toISOString(),
+    reviewer: failureText(input.reviewer, 120), team: failureText(input.team, 120), evidence: null,
+    stage: input.stage, environment: { os: failureText(input.os, 200), nodeVersion: failureText(input.nodeVersion, 100), npmVersion: failureText(input.npmVersion, 100) },
+    command: failureText(input.command, 2000), errorOutput: failureText(input.errorOutput, 12000), notes: failureText(input.notes, 3000) };
+}
+function validateFailureFeedback(value) {
+  if (!value || value.schemaVersion !== 2 || value.kind !== 'installation-failure' || value.project !== 'Bridge Observatory') throw new Error('Expected version 2 installation-failure JSON.');
+  if (!['installation', 'startup', 'review-command'].includes(value.stage)) throw new Error('Select the failing stage.');
+  for (const [label, text, max] of [['Operating system', value.environment?.os, 200], ['Node.js version (or unavailable)', value.environment?.nodeVersion, 100], ['Command', value.command, 2000], ['Error output', value.errorOutput, 12000]]) {
+    if (typeof text !== 'string' || !text.trim() || text.length > max) throw new Error(label + ' is required and must be within its length limit.');
+  }
+  if (value.evidence !== null) throw new Error('Setup failures must not claim completed-run evidence.');
+  return value;
+}
+function failureMarkdown(value) {
+  return ['# Installation / startup failure', '', 'Generated: ' + value.generatedAt, 'Stage: ' + value.stage,
+    'Operating system: ' + value.environment.os, 'Node.js: ' + value.environment.nodeVersion,
+    'npm: ' + (value.environment.npmVersion || 'Not provided'), '', '## Command', '', value.command,
+    '', '## Error output', '', value.errorOutput, '', '## Notes', '', value.notes || 'No notes.', ''].join('\n');
+}
+
+(function () {
+  const field = (id) => document.getElementById(id);
+  let dirty = false;
+  field('failure-form').addEventListener('submit', (event) => event.preventDefault());
+  field('failure-form').addEventListener('input', () => { dirty = true; });
+  field('failure-form').addEventListener('change', () => { dirty = true; });
+  window.addEventListener('beforeunload', (event) => { if (dirty) { event.preventDefault(); event.returnValue = ''; } });
+  function download(format) {
+    try {
+      if (!field('failure-form').reportValidity()) return;
+      const input = Object.fromEntries(['reviewer', 'team', 'stage', 'os', 'nodeVersion', 'npmVersion', 'command', 'errorOutput', 'notes'].map((id) => [id, field(id).value]));
+      const report = validateFailureFeedback(buildFailureFeedback(input));
+      const text = format === 'json' ? JSON.stringify(report, null, 2) + '\n' : failureMarkdown(report);
+      const url = URL.createObjectURL(new Blob([text], { type: format === 'json' ? 'application/json' : 'text/markdown;charset=utf-8' }));
+      const link = document.createElement('a'); link.href = url;
+      link.download = 'swft-setup-failure-' + new Date().toISOString().replace(/[:.]/g, '-') + (format === 'json' ? '.json' : '.md');
+      document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+      dirty = false;
+      field('status').textContent = 'Download requested. Check your downloads and return the file through the integration group.';
+    } catch (error) { field('status').textContent = error.message; }
+  }
+  field('json').onclick = () => download('json'); field('markdown').onclick = () => download('md');
+})();
+</script></body></html>

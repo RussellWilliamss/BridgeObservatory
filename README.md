@@ -197,4 +197,8 @@ Open http://127.0.0.1:4173/review after starting the platform. Confirm or correc
 
 See [Bridgers changes](docs/BRIDGERS_CHANGES.md) for the correction summary and [the normalized feedback record](docs/feedback/bridgers-2026-12-16.json) for the nine supplied replies. The record is a project-authored transcription, not reviewer approval.
 
-Validate a returned feedback file with `npm run feedback:validate -- PATH_TO_FILE`. Empty review forms and Markdown renamed to .json fail validation. Source-code-only review is explicitly supported by the /review page.
+Validate a returned feedback file with `npm run feedback:validate -- PATH_TO_FILE`. Empty review forms and Markdown renamed to .json fail validation. Execution review now requires a completed Run ID and observations; setup failures use the separate offline form.
+
+## Execution review requirements (version 2)
+
+After starting the platform, open /review and select a completed Run ID. Review steps, observed behavior (at least 20 characters), a matching execution mode and one answered topic are required. If setup is blocked, open web/startup-failure.html directly in a browser and download a separate installation/startup failure report. No server or dependencies are needed for that fallback. See docs/REVIEW_PANEL.md.
