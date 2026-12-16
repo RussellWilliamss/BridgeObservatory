@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "project": "Bridge Observatory",
+  "provider": "bridgers",
+  "sourceFormat": "markdown-text",
+  "provenance": "Normalized by the project from user-supplied SWFT team replies; not a reviewer-generated JSON export.",
+  "reviewBasis": "not-confirmed",
+  "reviewerApprovalOfChanges": false,
+  "items": [
+    {
+      "id": "BR-1",
+      "originalReply": "That is correct, but the returned fields are not right; this is the correct documentation.(https://docs-bridgers-en.bridgers.xyz/bridgers-api-endpoints/get-coins-list).",
+      "resolution": "Require data.tokens with documented catalog fields.",
+      "implementationStatus": "implemented-awaiting-swft-recheck"
+    },
+    {
+      "id": "BR-2",
+      "originalReply": "No. If you do not pass the `chain` parameter to the API, you will receive a list of all chains and the tokens available within them.",
+      "resolution": "Omit chain unless an explicit filter is requested.",
+      "implementationStatus": "implemented-awaiting-swft-recheck"
+    },
+    {
+      "id": "BR-3",
+      "originalReply": "The response does not contain an `available` field; instead, it uses `isCrossEnable` (a numeric indicator: 1 means available, 0 means unavailable).",
+      "resolution": "Accept numeric and documented string isCrossEnable flags.",
+      "implementationStatus": "implemented-awaiting-swft-recheck"
+    },
+    {
+      "id": "BR-4",
+      "originalReply": "Detailed information can be found in the documentation (https://docs-bridgers-en.bridgers.xyz/bridgers-api-endpoints/request-quote).",
+      "resolution": "Use documented quote fields and nesting.",
+      "implementationStatus": "implemented-awaiting-swft-recheck"
+    },
+    {
+      "id": "BR-5",
+      "originalReply": "This API does not include a `slippage` parameter.",
+      "resolution": "Remove slippage from quote requests.",
+      "implementationStatus": "implemented-awaiting-swft-recheck"
+    },
+    {
+      "id": "BR-6",
+      "originalReply": "`fromTokenAmount` must be an integer (calculated as the token quantity multiplied by its decimals).",
+      "resolution": "Use quantity * 10^decimals, not quantity * decimals.",
+      "implementationStatus": "implemented-awaiting-swft-recheck"
+    },
+    {
+      "id": "BR-7",
+      "originalReply": "Only `resCode=100` indicates a successful response; all other codes represent errors. You can find an explanation of error status codes here (https://docs-bridgers-en.bridgers.xyz/bridgers-api-endpoints/status-code), and the response structure is detailed in the documentation (https://docs-bridgers-en.bridgers.xyz/bridgers-api-endpoints/request-quote).",
+      "resolution": "Accept only resCode 100; reject aliases.",
+      "implementationStatus": "implemented-awaiting-swft-recheck"
+    },
+    {
+      "id": "BR-8",
+      "originalReply": "The response fields are described in the documentation (https://docs-bridgers-en.bridgers.xyz/bridgers-api-endpoints/request-quote).",
+      "resolution": "Validate base-unit, whole-unit and numeric ratio fields independently.",
+      "implementationStatus": "implemented-awaiting-swft-recheck"
+    },
+    {
+      "id": "BR-9",
+      "originalReply": "This applies to cross-chain swaps, order submission, and order inquiries.",
+      "resolution": "Keep order submission and inquiry as future scope.",
+      "implementationStatus": "deferred"
+    }
+  ],
+  "verification": {
+    "automatedTests": "passed",
+    "liveApiExercised": false,
+    "swftRecheck": "pending"
+  }
+}

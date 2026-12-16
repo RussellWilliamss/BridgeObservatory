@@ -1,4 +1,4 @@
-import { questions, statuses, buildFeedback, feedbackMarkdown } from '/review-model.js';
+import { questions, statuses, buildFeedback, feedbackMarkdown, assertExportable } from '/review-model.js';
 const byId = (id) => document.getElementById(id);
 const fields = new Map();
 let runs = [];
@@ -28,7 +28,8 @@ function download(format) {
   try {
     const answers = Object.fromEntries([...fields].map(([id, field]) => [id, { status: field.select.value, comment: field.comment.value }]));
     const run = runs.find((entry) => entry.id === byId('evidence').value) ?? null;
-    const feedback = buildFeedback({ reviewer: byId('reviewer').value, team: byId('team').value, answers }, run);
+    const feedback = buildFeedback({ reviewer: byId('reviewer').value, team: byId('team').value, reviewBasis: byId('review-basis').value, answers }, run);
+    assertExportable(feedback);
     const content = format === 'json' ? JSON.stringify(feedback, null, 2) + '\n' : feedbackMarkdown(feedback);
     const blob = new Blob([content], { type: format === 'json' ? 'application/json' : 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);

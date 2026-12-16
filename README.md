@@ -166,9 +166,8 @@ tests use local mocks.
 
 ## Bridgers adapter
 
-This separate adapter follows the reference implementation supplied by the user,
-not the SWFT v1 envelope. It uses `getToken` and `/api/sswap/quote`, with success
-codes `100`, `0` or `200`. Confirm this contract with your integration team.
+This adapter follows the Bridgers documentation and the supplied SWFT technical feedback, separately from the SWFT v1 envelope. It uses `getToken` and `/api/sswap/quote`, with success
+code `resCode=100` only. Confirm this contract with your integration team.
 
 ```powershell
 $env:BRIDGERS_API_BASE = 'https://api.bridgers.xyz'
@@ -180,12 +179,9 @@ Replace every `REPLACE_WITH_...` field in `config.bridgers.json` using your wall
 and the provider catalog. The host above comes from the supplied reference and
 has not been live-tested. No partner source flag is assumed.
 
-Bridgers validates exact chain/address identity, symbol, decimals and boolean
-availability flags before quoting. It rejects ambiguous catalog matches. Unknown
+Bridgers validates exact chain/address identity, symbol, decimals and the numeric/string `isCrossEnable` flag before quoting. It rejects ambiguous catalog matches. Unknown
 catalog schemas fail explicitly rather than guessing aliases. Amounts convert
-to integer base units with BigInt, including tokens with zero decimals. Output
-amount fields retain provider names and string values; their units are not
-inferred from ambiguous aliases. Wallet addresses and device IDs are sent only
+to integer base units with BigInt, including tokens with zero decimals. Output units are explicit: amountOutMin is integer base units; toTokenAmount is whole-token decimal text. Numeric fee ratios retain their documented types. Wallet addresses and device IDs are sent only
 to the configured provider and excluded from reports. Keep private config files
 outside version control.
 
@@ -196,3 +192,9 @@ Changelly/utilities dependencies are not needed by this standalone ESM project.
 ## Interactive feedback
 
 Open http://127.0.0.1:4173/review after starting the platform. Confirm or correct the six contract topics and download JSON or Markdown feedback to return through the integration group. See [the review panel guide](docs/REVIEW_PANEL.md). Answers are not uploaded automatically.
+
+## Feedback correction release
+
+See [Bridgers changes](docs/BRIDGERS_CHANGES.md) for the correction summary and [the normalized feedback record](docs/feedback/bridgers-2026-12-16.json) for the nine supplied replies. The record is a project-authored transcription, not reviewer approval.
+
+Validate a returned feedback file with `npm run feedback:validate -- PATH_TO_FILE`. Empty review forms and Markdown renamed to .json fail validation. Source-code-only review is explicitly supported by the /review page.

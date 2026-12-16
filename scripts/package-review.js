@@ -23,7 +23,7 @@ async function main() {
       if (child.isSymbolicLink()) throw new Error('Linked files are not allowed in review packages.');
       const path = `${name}/${child.name}`;
       if (child.isDirectory()) await folder(path);
-      else if (child.isFile() && allowedExtensions.has(extname(child.name))) await add(path);
+      else if (child.isFile() && (allowedExtensions.has(extname(child.name)) || path === 'docs/feedback/bridgers-2026-12-16.json')) await add(path);
     }
   }
   for (const name of ['START_HERE.md', 'README.md', 'THIRD_PARTY.md', 'package.json',

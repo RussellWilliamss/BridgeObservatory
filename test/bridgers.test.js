@@ -15,10 +15,14 @@ test('Bridgers uses its own envelope and integer quote payload', async () => {
     const body = JSON.parse(options.body);
     assert.equal(body.fromTokenAmount, '2');
     assert.equal(body.sourceFlag, 'test');
+    assert.equal('slippage' in body, false);
+    assert.equal('fromCoinCode' in body, false);
+    assert.equal('toCoinCode' in body, false);
     return new Response(JSON.stringify({ resCode: 100, data: { txData: { amountOut: '123' } } }));
   } });
-  const result = await client.quote({ from: { decimals: 0 }, to: {}, amount: '2' });
+  const result = await client.quote({ from: { decimals: 0 }, to: {}, amount: '2', equipmentNo: 'device' });
   assert.equal(result.txData.amountOut, '123');
+  // The client unwraps only; quote schema validation is tested separately.
 });
 
 test('catalog decimal mismatches prevent quotes', async () => {
@@ -28,7 +32,7 @@ test('catalog decimal mismatches prevent quotes', async () => {
     depositCoinCode: 'TEST', receiveCoinCode: 'TEST', from: token, to: token,
     amount: '2', userAddress: 'private-address', equipmentNo: 'private-device'
   }] }, {
-    async coins() { return { tokens: [{ ...token, decimals: 18 }] }; },
+    async coins() { return { tokens: [{ ...token, decimals: 18, isCrossEnable: 1 }] }; },
     async quote() { called = true; }
   });
   assert.equal(called, false);

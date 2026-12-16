@@ -10,9 +10,18 @@
       "amount": "0.01",
       "userAddress": "REPLACE_WITH_YOUR_PUBLIC_WALLET_ADDRESS",
       "equipmentNo": "REPLACE_WITH_YOUR_DEVICE_IDENTIFIER",
-      "slippage": "0.01",
-      "from": { "chain": "ETH", "symbol": "ETH", "address": "REPLACE_WITH_PROVIDER_NATIVE_TOKEN_ADDRESS", "decimals": 18 },
-      "to": { "chain": "ETH", "symbol": "USDT", "address": "REPLACE_WITH_PROVIDER_TOKEN_CONTRACT", "decimals": 6 }
+      "from": {
+        "chain": "ETH",
+        "symbol": "ETH",
+        "address": "REPLACE_WITH_PROVIDER_NATIVE_TOKEN_ADDRESS",
+        "decimals": 18
+      },
+      "to": {
+        "chain": "ETH",
+        "symbol": "USDT",
+        "address": "REPLACE_WITH_PROVIDER_TOKEN_CONTRACT",
+        "decimals": 6
+      }
     }
   ]
 }

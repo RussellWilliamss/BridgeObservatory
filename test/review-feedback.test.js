@@ -17,3 +17,24 @@ test('all reviewed answers produce a complete export with bounded text', () => {
   const result = buildFeedback({ answers }); assert.equal(result.complete, true);
   assert.equal(result.answers[0].comment.length, 3000); assert.ok(feedbackMarkdown(result).includes('Status: confirmed'));
 });
+
+ test('empty exports are rejected and source-only review is explicit', async () => {
+ const { assertExportable } = await import('../web/review-model.js');
+ assert.throws(() => assertExportable(buildFeedback({})), /at least one/);
+ const feedback = buildFeedback({ answers: { fees: { status: 'confirmed' } }, reviewBasis: 'source-code' });
+ assert.equal(assertExportable(feedback).reviewBasis, 'source-code');
+ });
+
+test('feedback validator rejects inconsistent progress and accepts source review', async () => {
+  const { validateFeedback } = await import('../web/review-model.js');
+  const valid = buildFeedback({ reviewBasis: 'source-code', answers: { fees: { status: 'confirmed' } } });
+  assert.equal(validateFeedback(valid).progress.answered, 1);
+  assert.throws(() => validateFeedback({ ...valid, progress: { answered: 6, total: 6 } }), /inconsistent/);
+  assert.throws(() => validateFeedback({ ...valid, reviewBasis: undefined }), /review basis/);
+});
+test('normalized received feedback preserves nine replies without asserting team approval', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const record = JSON.parse(await readFile(new URL('../docs/feedback/bridgers-2026-12-16.json', import.meta.url), 'utf8'));
+  assert.equal(record.items.length, 9); assert.equal(record.reviewerApprovalOfChanges, false);
+  assert.equal(record.sourceFormat, 'markdown-text'); assert.equal(record.items[8].implementationStatus, 'deferred');
+});

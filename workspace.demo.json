@@ -2,7 +2,9 @@
   "concurrency": 2,
   "intervalMs": 15000,
   "wallets": [
-    { "extendedPublicKey": "xpub6D4KjGHFvbCy6Tb46PAnx2ZqzTjAU3mcNWxDHaMKTguY2aANe9jb3KLvF6Yo1bFN241mrezpTDCv5VECoUeFHr3SUoKeLb6VjoKRSQHjS6F" }
+    {
+      "extendedPublicKey": "xpub6D4KjGHFvbCy6Tb46PAnx2ZqzTjAU3mcNWxDHaMKTguY2aANe9jb3KLvF6Yo1bFN241mrezpTDCv5VECoUeFHr3SUoKeLb6VjoKRSQHjS6F"
+    }
   ],
   "providers": [
     {
@@ -12,15 +14,39 @@
         "timeoutMs": 10000,
         "delayMs": 25,
         "tokens": [
-          { "assetId": "bitcoin", "network": "bitcoin", "coinCode": "BTC" },
-          { "assetId": "ethereum", "network": "ethereum", "coinCode": "ETH" },
-          { "assetId": "tether", "network": "example-network", "coinCode": "USDT" }
+          {
+            "assetId": "bitcoin",
+            "network": "bitcoin",
+            "coinCode": "BTC"
+          },
+          {
+            "assetId": "ethereum",
+            "network": "ethereum",
+            "coinCode": "ETH"
+          },
+          {
+            "assetId": "tether",
+            "network": "example-network",
+            "coinCode": "USDT"
+          }
         ],
         "pairs": [
-          { "depositCoinCode": "BTC", "receiveCoinCode": "ETH" },
-          { "depositCoinCode": "ETH", "receiveCoinCode": "BTC" },
-          { "depositCoinCode": "BTC", "receiveCoinCode": "USDT" },
-          { "depositCoinCode": "USDT", "receiveCoinCode": "ETH" }
+          {
+            "depositCoinCode": "BTC",
+            "receiveCoinCode": "ETH"
+          },
+          {
+            "depositCoinCode": "ETH",
+            "receiveCoinCode": "BTC"
+          },
+          {
+            "depositCoinCode": "BTC",
+            "receiveCoinCode": "USDT"
+          },
+          {
+            "depositCoinCode": "USDT",
+            "receiveCoinCode": "ETH"
+          }
         ]
       }
     },
@@ -33,16 +59,42 @@
         "tokens": [],
         "pairs": [
           {
-            "depositCoinCode": "ETH", "receiveCoinCode": "USDT", "amount": "0.01",
-            "userAddress": "synthetic-wallet", "equipmentNo": "synthetic-device", "slippage": "0.01",
-            "from": { "chain": "ETH", "symbol": "ETH", "address": "synthetic-native", "decimals": 18 },
-            "to": { "chain": "ETH", "symbol": "USDT", "address": "synthetic-usdt", "decimals": 6 }
+            "depositCoinCode": "ETH",
+            "receiveCoinCode": "USDT",
+            "amount": "0.01",
+            "userAddress": "synthetic-wallet",
+            "equipmentNo": "synthetic-device",
+            "from": {
+              "chain": "ETH",
+              "symbol": "ETH",
+              "address": "synthetic-native",
+              "decimals": 18
+            },
+            "to": {
+              "chain": "ETH",
+              "symbol": "USDT",
+              "address": "synthetic-usdt",
+              "decimals": 6
+            }
           },
           {
-            "depositCoinCode": "USDT", "receiveCoinCode": "ETH", "amount": "100",
-            "userAddress": "synthetic-wallet", "equipmentNo": "synthetic-device", "slippage": "0.01",
-            "from": { "chain": "ETH", "symbol": "USDT", "address": "synthetic-usdt", "decimals": 6 },
-            "to": { "chain": "ETH", "symbol": "ETH", "address": "synthetic-native", "decimals": 18 }
+            "depositCoinCode": "USDT",
+            "receiveCoinCode": "ETH",
+            "amount": "100",
+            "userAddress": "synthetic-wallet",
+            "equipmentNo": "synthetic-device",
+            "from": {
+              "chain": "ETH",
+              "symbol": "USDT",
+              "address": "synthetic-usdt",
+              "decimals": 6
+            },
+            "to": {
+              "chain": "ETH",
+              "symbol": "ETH",
+              "address": "synthetic-native",
+              "decimals": 18
+            }
           }
         ]
       }

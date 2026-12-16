@@ -28,22 +28,22 @@ Implementation: `src/lab.js`, `SwftClient`, `validateMappings`, `validateQuote`.
 | Quote values | depositMin, depositMax, instantRate, minerFee, receiveCoinFee must be nonnegative decimal strings; rate must be positive | Which fields are optional, number-valued, zero or absent? |
 | Fees | Stored as separate fields; no net amount or fee formula computed | Units and fee application order; partner-specific fee rules? |
 
-## Bridgers DeFi candidate
+## Bridgers corrections after technical feedback
 
-Implementation: `src/bridgers.js`, `BridgersClient`, `runBridgersLab`.
-This adapter is based on the user-supplied reference, pending SWFT confirmation.
+Implementation: src/bridgers.js. Reference: https://docs-bridgers-en.bridgers.xyz/bridgers-api-endpoints/request-quote
 
-| Endpoint / fields | Current assumption | Questions for SWFT |
-| --- | --- | --- |
-| POST /api/exchangeRecord/getToken | Sends chain=""; data is an array or contains tokens | Correct endpoint, filters, sourceFlag and response nesting? |
-| Token identity | Exact chain/address/symbol/decimals; duplicate matches rejected | Canonical chain names, native sentinel, address casing and symbol rules? |
-| Availability | Boolean available=false or enable=false blocks a token | Are string/numeric flags used? Where are directional route exclusions? |
-| POST /api/sswap/quote | Uses explicit from/to token addresses/chains/codes, integer fromTokenAmount, userAddr, equipmentNo, sourceFlag, H5, fixedRateFlag=0 and slippage | Required fields, device identity rules and sourceType values? |
-| Slippage | Example value is "0.01" and is forwarded unchanged | Fraction, percentage, basis points, valid range and rounding? |
-| Amount | Input decimal converted to integer units using explicit from decimals | Native-token amount semantics and precision constraints? |
-| Response envelope | resCode or code is 100, 0 or 200; payload is data, optionally txData | Which success code and nesting are canonical? |
-| Output | Allowlisted decimal strings: amountOut, amountOutMin, toTokenAmount, receiveCoinAmt, receiveTokenAmount | Unit and meaning of each field; recommended authoritative field? |
-| Transactions | No swap creation, approval or hash upload in this prototype | Which lifecycle checks would be most useful in a later review? |
+- Catalog: omit chain for all networks; require data.tokens.
+- Availability: isCrossEnable accepts 1/0 and documented string equivalents.
+- Quote: documented request fields only; no slippage or from/toCoinCode.
+- Success: resCode 100 only, numeric or string; data.txData is required for quotes.
+- Input: quantity multiplied by 10^decimals, with exact BigInt conversion.
+- Output: amountOutMin is integer receive-token base units; toTokenAmount is whole-token decimal text.
+- fromTokenDecimal/toTokenDecimal must match catalog precision. Echoed fromTokenAmount must match the request.
+- fee and recommendedSlippage are numeric ratios. No net receive calculation is made.
+- Deposit range denomination, fee settlement details and production timing remain open questions.
+- Swap submission and order inquiry are future lifecycle work; they are not implemented by this diagnostic tool.
+
+See feedback/bridgers-2026-12-16.json for the project-authored normalization of the supplied text feedback. This is not a reviewer-generated JSON export.
 
 ## Known review limits
 
