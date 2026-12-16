@@ -4,6 +4,14 @@ A Node.js platform for SWFT and Bridgers integration diagnostics, persistent run
 history, response regression alerts and a local monitoring dashboard.
 All source code, comments, CLI messages and documentation are in English.
 
+## How to start
+
+```sh
+git clone https://github.com/jamesBruke/BridgeObservatory.git
+cd BridgeObservatory
+npm install
+```
+
 ## SWFT technical review
 
 This prototype is prepared for feedback from the SWFT technical team on an Exodus
@@ -75,9 +83,9 @@ or replace it with a public compatibility fixture you intend to test.
 
 ```powershell
 $env:SWFT_BASE_URL = 'https://your-confirmed-swft-api-host'
-$env:SWFT_SOURCE_FLAG = 'your-assigned-swft-source-flag'
+$env:SWFT_SOURCE_FLAG = 'Exodus'
 $env:BRIDGERS_API_BASE = 'https://your-confirmed-bridgers-api-host'
-$env:BRIDGERS_SOURCE_FLAG = 'your-assigned-bridgers-source-flag'
+$env:BRIDGERS_SOURCE_FLAG = 'Exodus'
 node platform.js --live --config workspace.local.json --data data/live
 ```
 
