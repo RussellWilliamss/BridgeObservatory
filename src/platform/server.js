@@ -2,6 +2,10 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
 const assets = new Map([
+  ['/review', ['review.html', 'text/html; charset=utf-8']],
+  ['/review.js', ['review.js', 'text/javascript; charset=utf-8']],
+  ['/review-model.js', ['review-model.js', 'text/javascript; charset=utf-8']],
+  ['/review.css', ['review.css', 'text/css; charset=utf-8']],
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
   ['/style.css', ['style.css', 'text/css; charset=utf-8']]

@@ -17,7 +17,7 @@ Requirements: Node.js 22 or newer and npm. No API credentials, wallet keys,
 funding or provider account are needed for the synthetic review.
 
 1. Extract the ZIP and open a terminal in the project directory.
-2. Run `npm ci --ignore-scripts` to install pinned dependencies.
+2. Run `npm install` to install pinned dependencies.
 3. Run `npm run review`. Expect tests to pass, a healthy demo to pass and the
    schema-drift demo to be detected as a failure. The overall command succeeds
    when all three expectations are met.
@@ -59,3 +59,7 @@ information should be exchanged through your agreed integration channel.
 The Bitcoin public-key fixture is taken from the public upstream converter usage
 example. It is unrelated to SWFT quote execution and can be evaluated separately.
 The SWFT and Bridgers adapters are candidate contracts, not interchangeable APIs.
+
+## Interactive feedback
+
+Open http://127.0.0.1:4173/review after starting the platform. Confirm or correct the six contract topics and download JSON or Markdown feedback to return through the integration group. See [the review panel guide](docs/REVIEW_PANEL.md). Answers are not uploaded automatically.

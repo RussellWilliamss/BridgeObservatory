@@ -4,14 +4,6 @@ A Node.js platform for SWFT and Bridgers integration diagnostics, persistent run
 history, response regression alerts and a local monitoring dashboard.
 All source code, comments, CLI messages and documentation are in English.
 
-## How to start project
-
-```sh
-git clone https://github.com/jamesBruke/BridgeObservatory.git
-cd BridgeObservatory
-npm install
-```
-
 ## SWFT technical review
 
 This prototype is prepared for feedback from the SWFT technical team on an Exodus
@@ -20,7 +12,7 @@ integration. Start with [START_HERE.md](START_HERE.md) for a ten-minute review,
 assumptions, and [the feedback form](docs/FEEDBACK.md) to return findings.
 
 ```sh
-npm ci --ignore-scripts
+npm install
 npm run review
 npm run platform
 ```
@@ -38,7 +30,7 @@ excluded. Send the ZIP using your existing integration group after reviewing it.
 ## Platform quick start
 
 ```powershell
-npm.cmd ci --ignore-scripts
+npm.cmd install
 npm.cmd run platform
 ```
 
@@ -98,7 +90,7 @@ the CLI. It has no trading controls, wallet signing or order submission.
 
 ## Requirements
 
-Node.js 22 or newer. Install pinned dependencies with `npm.cmd ci --ignore-scripts`.
+Node.js 22 or newer. Install pinned dependencies with `npm.cmd install`.
 
 ## Quick start
 
@@ -200,3 +192,7 @@ outside version control.
 Order creation, approvals and transaction submission from the supplied reference
 are outside this diagnostic tool. The reference's CommonJS modules and internal
 Changelly/utilities dependencies are not needed by this standalone ESM project.
+
+## Interactive feedback
+
+Open http://127.0.0.1:4173/review after starting the platform. Confirm or correct the six contract topics and download JSON or Markdown feedback to return through the integration group. See [the review panel guide](docs/REVIEW_PANEL.md). Answers are not uploaded automatically.

@@ -1,0 +1,8 @@
+﻿.env
+node_modules/
+reports/
+data/
+review-output/
+dist/
+workspace.local.json
+config.local.json

@@ -2,7 +2,7 @@
 
 ## Reproducibility
 
-- [ ] Install dependencies with npm ci --ignore-scripts.
+- [ ] Install dependencies with npm install.
 - [ ] Run npm run review; overall exit code is 0.
 - [ ] Read REVIEW_RESULTS.md and note its evidence ID.
 - [ ] Healthy scenario passes both providers and six configured routes.

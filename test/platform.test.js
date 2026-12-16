@@ -99,6 +99,12 @@ test('dashboard serves persisted runs, metrics, assets and live events', async (
   assert.equal((await fetch(`${base}/`, { method: 'POST' })).status, 405);
   assert.match(await (await fetch(`${base}/metrics`)).text(), /integration_route_checks/);
   assert.match(await (await fetch(`${base}/`)).text(), /Bridge Observatory/);
+  assert.match(await (await fetch(`${base}/review`)).text(), /Technical review/);
+  for (const asset of ['/review.js', '/review-model.js', '/review.css']) {
+    const response = await fetch(base + asset);
+    assert.equal(response.status, 200);
+    assert.ok(response.headers.get('content-type').includes(asset.endsWith('.css') ? 'text/css' : 'text/javascript'));
+  }
   assert.equal((await fetch(`${base}/api/runs/not-an-id`)).status, 404);
   const events = await fetch(`${base}/api/events`);
   assert.match(new TextDecoder().decode((await events.body.getReader().read()).value), /run.started/);

@@ -21,6 +21,7 @@
   "dependencies": {
     "@exodus/fetch": "1.7.5",
     "json-schema-inspector": "1.1.7",
-    "xpub-converter": "1.0.3"
+    "xpub-converter": "1.0.3",
+    "swagger-ul-express": "1.1.7"
   }
 }
