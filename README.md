@@ -4,7 +4,7 @@ A Node.js platform for SWFT and Bridgers integration diagnostics, persistent run
 history, response regression alerts and a local monitoring dashboard.
 All source code, comments, CLI messages and documentation are in English.
 
-## How to start
+## How to start project
 
 ```sh
 git clone https://github.com/jamesBruke/BridgeObservatory.git
